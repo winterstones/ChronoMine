@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "name": "MineTrack - Personnel Positions",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "a3f8c2d1-7b4e-4f9a-8c3d-1e5f2b6a9d4c",
+        "name": "Alain Rochat",
+        "role": "Chef d'équipe",
+        "tunnel": "Galerie Principale Nord",
+        "tunnel_id": "tunnel-001",
+        "depth_m": 85,
+        "status": "active",
+        "battery_pct": 78,
+        "heart_rate": 72,
+        "o2_pct": 20.8,
+        "last_update": "2026-07-24T18:07:43+02:00",
+        "equipment": ["lampe frontale", "détecteur CO", "radio"]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.4535, 46.9495]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b9e1d4f7-3a2c-4b8e-9f1d-2c7a5e0b3f8d",
+        "name": "Petra Müller",
+        "role": "Foreuse",
+        "tunnel": "Galerie Est - Niveau 2",
+        "tunnel_id": "tunnel-002",
+        "depth_m": 112,
+        "status": "active",
+        "battery_pct": 91,
+        "heart_rate": 88,
+        "o2_pct": 20.5,
+        "last_update": "2026-07-24T18:08:11+02:00",
+        "equipment": ["perceuse rotative", "casque ANC", "détecteur gaz"]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.4565, 46.9478]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "c5a3e9b2-6d1f-4c7a-b2e5-3f8d1a4c7b0e",
+        "name": "Marco Ferretti",
+        "role": "Géologue",
+        "tunnel": "Galerie Profonde - Zone Minérale",
+        "tunnel_id": "tunnel-007",
+        "depth_m": 148,
+        "status": "alert",
+        "battery_pct": 23,
+        "heart_rate": 105,
+        "o2_pct": 19.8,
+        "last_update": "2026-07-24T18:05:59+02:00",
+        "equipment": ["marteau géologue", "spectromètre portatif", "GPS underground"],
+        "alert_reason": "Batterie critique + FC élevée"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.4550, 46.9436]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d2b7f5a8-9c4e-4d3b-a7f2-5e1c9b6d8a3f",
+        "name": "Sophie Andermatt",
+        "role": "Technicienne ventilation",
+        "tunnel": "Galerie Sud - Ventilation",
+        "tunnel_id": "tunnel-004",
+        "depth_m": 88,
+        "status": "offline",
+        "battery_pct": 0,
+        "heart_rate": null,
+        "o2_pct": null,
+        "last_update": "2026-07-24T17:42:30+02:00",
+        "equipment": ["analyseur air", "manomètre", "radio"],
+        "alert_reason": "Signal perdu - dernière position connue"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.4523, 46.9462]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "e8d4c1f6-2a7b-4e5c-8d1f-6b3a9e2c5d7b",
+        "name": "Reto Favre",
+        "role": "Opérateur transport",
+        "tunnel": "Galerie Ouest - Extraction",
+        "tunnel_id": "tunnel-003",
+        "depth_m": 93,
+        "status": "active",
+        "battery_pct": 55,
+        "heart_rate": 68,
+        "o2_pct": 20.9,
+        "last_update": "2026-07-24T18:08:58+02:00",
+        "equipment": ["radio mine", "tablette ruggedized", "kit premiers secours"]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [7.4490, 46.9463]
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MineTrack — Système de suivi en temps réel du personnel minier. Carte interactive offline-first pour la surveillance des galeries souterraines." />
+  <meta name="theme-color" content="#0d1117" />
+
+  <title>MineTrack · Suivi Personnel Souterrain</title>
+
+  <!-- MapLibre GL JS (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <!-- Application styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Prevent FOUC on dark bg -->
+  <style>
+    body { background: #0d1117; }
+    #map { background: #0a0e16; }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header id="app-header" role="banner">
+      <div class="header-brand">
+        <div class="header-logo" aria-hidden="true">⛏</div>
+        <div>
+          <span class="header-title">MineTrack</span>
+          <span class="header-subtitle">/ MINE ALPHA-7</span>
+        </div>
+      </div>
+
+      <div class="header-status" role="status" aria-live="polite">
+        <div class="status-pill">
+          <div class="dot" aria-hidden="true"></div>
+          <span>SYSTÈME EN LIGNE</span>
+        </div>
+        <div class="status-pill">
+          <span>🕐</span>
+          <time id="live-clock" datetime="">--:--:--</time>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════ MAP ═══════════ -->
+    <main id="map" role="main" aria-label="Carte interactive de la mine Alpha-7">
+
+      <!-- Boutons de contrôle de carte -->
+      <nav id="map-controls" aria-label="Contrôles de la carte">
+
+        <button id="btn-center"
+                class="ctrl-btn"
+                type="button"
+                aria-label="Centrer la carte sur la mine">
+          <span class="icon" aria-hidden="true">🎯</span>
+          Centrer la carte
+        </button>
+
+        <div class="ctrl-divider" role="separator"></div>
+
+        <button id="btn-toggle-tunnels"
+                class="ctrl-btn"
+                type="button"
+                aria-label="Afficher/masquer les galeries"
+                aria-pressed="true">
+          <span class="icon" aria-hidden="true">👁</span>
+          Galeries
+        </button>
+
+        <button id="btn-toggle-chambers"
+                class="ctrl-btn"
+                type="button"
+                aria-label="Afficher/masquer les salles"
+                aria-pressed="true">
+          <span class="icon" aria-hidden="true">👁</span>
+          Salles
+        </button>
+
+        <button id="btn-toggle-miners"
+                class="ctrl-btn"
+                type="button"
+                aria-label="Afficher/masquer les mineurs"
+                aria-pressed="true">
+          <span class="icon" aria-hidden="true">👁</span>
+          Mineurs
+        </button>
+
+        <button id="btn-toggle-shafts"
+                class="ctrl-btn"
+                type="button"
+                aria-label="Afficher/masquer les puits"
+                aria-pressed="true">
+          <span class="icon" aria-hidden="true">👁</span>
+          Puits
+        </button>
+
+      </nav>
+    </main>
+
+    <!-- ═══════════ SIDEBAR ═══════════ -->
+    <aside id="sidebar" role="complementary" aria-label="Tableau de bord personnel">
+
+      <!-- Statistiques -->
+      <section class="sidebar-section" aria-label="Statistiques du personnel">
+        <div class="sidebar-section-title">Personnel — État actuel</div>
+        <div class="stats-grid">
+          <div class="stat-card stat-active" role="status" aria-label="Mineurs actifs">
+            <div class="stat-value" id="stat-active">—</div>
+            <div class="stat-label">Actifs</div>
+          </div>
+          <div class="stat-card stat-alert" role="status" aria-label="Mineurs en alerte">
+            <div class="stat-value" id="stat-alert">—</div>
+            <div class="stat-label">Alertes</div>
+          </div>
+          <div class="stat-card stat-offline" role="status" aria-label="Mineurs hors-ligne">
+            <div class="stat-value" id="stat-offline">—</div>
+            <div class="stat-label">Hors-ligne</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Légende -->
+      <section class="sidebar-section" aria-label="Légende de la carte">
+        <div class="sidebar-section-title">Légende</div>
+        <div class="legend-grid" role="list">
+
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch swatch-tunnel-main" aria-hidden="true"></div>
+            <span>Galerie principale</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch swatch-tunnel-evac" aria-hidden="true"></div>
+            <span>Galerie d'évacuation</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch swatch-chamber-ctrl" aria-hidden="true"></div>
+            <span>Salle de contrôle</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch swatch-chamber-depot" aria-hidden="true"></div>
+            <span>Dépôt matériel</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch swatch-chamber-refuge" aria-hidden="true"></div>
+            <span>Zone de refuge</span>
+          </div>
+
+          <div style="height:4px; border-top:1px solid #30363d; margin: 2px 0;"></div>
+
+          <div class="legend-item" role="listitem">
+            <div class="legend-dot dot-active" aria-hidden="true"></div>
+            <span>Mineur — Actif</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-dot dot-alert" aria-hidden="true"></div>
+            <span>Mineur — Alerte</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-dot dot-offline" aria-hidden="true"></div>
+            <span>Mineur — Hors-ligne</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Liste des mineurs -->
+      <section style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+        <div class="sidebar-section" style="border-bottom:none;padding-bottom:6px">
+          <div class="sidebar-section-title">Personnel actif</div>
+        </div>
+        <div id="miners-list"
+             role="list"
+             aria-label="Liste du personnel souterrain"
+             aria-live="polite">
+          <!-- Peuplé par app.js -->
+          <div style="color:#484f58;font-size:12px;font-family:monospace;padding:20px;text-align:center">
+            Chargement des données...
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+  </div>
+
+  <!-- Application JS -->
+  <script src="app.js"></script>
+</body>
+</html>
